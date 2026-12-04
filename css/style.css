@@ -302,6 +302,269 @@ main [id] {
   transform: translateY(-2px);
 }
 
+/* ---------- 6. Sekcje wspólne ---------- */
+.sekcja {
+  padding-block: 5.5rem;   /* tylko góra/dół – nie nadpisuje bocznego paddingu .container */
+}
+
+.sekcja--alt,
+.tlo-alt {
+  background-color: var(--granat-2);
+}
+
+.sekcja h2 {
+  margin-bottom: 1.5rem;
+}
+
+.sekcja__lead {
+  margin: -0.75rem auto 3rem;
+  color: var(--tekst-cichy);
+}
+
+/* baner podstron – granat z neonową poświatą */
+.baner {
+  position: relative;
+  padding: 4.5rem 0 3.75rem;
+  border-bottom: 1px solid var(--linia);
+  background:
+    radial-gradient(ellipse 40% 90% at 85% 10%, rgba(255, 79, 154, .22), transparent 70%),
+    radial-gradient(ellipse 35% 80% at 10% 120%, rgba(198, 241, 53, .14), transparent 70%),
+    var(--granat);
+}
+
+.baner h1 {
+  position: relative;
+  margin: 0;
+  padding-bottom: 1rem;
+}
+
+/* krótka neonowa „rurka” pod tytułem – pseudoelement */
+.baner h1::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 72px;
+  height: 4px;
+  border-radius: 4px;
+  background-color: var(--limonka);
+  box-shadow: var(--poswiata-limonka);
+}
+
+.baner p {
+  max-width: none;      /* na komputerze krótki opis mieści się w jednej linii */
+  margin: 1.25rem 0 0;
+  text-wrap: balance;   /* na węższych ekranach – linie podobnej długości */
+  color: var(--tekst-cichy);
+  font-size: 1.1rem;
+}
+
+/* ---------- 7. Strona główna ---------- */
+.hero {
+  position: relative;
+  padding: 5.5rem 0;
+  background:
+    radial-gradient(ellipse 45% 70% at 90% 20%, rgba(255, 79, 154, .25), transparent 70%),
+    radial-gradient(ellipse 40% 60% at 5% 100%, rgba(198, 241, 53, .16), transparent 70%),
+    var(--granat);
+}
+
+/* cienka linia z gradientem róż → limonka na dole */
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--roz), var(--limonka));
+}
+
+.hero__siatka {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 4rem;
+}
+
+.hero h1 {
+  margin: 0 0 1.25rem;
+}
+
+.hero__opis {
+  margin-bottom: 1.75rem;
+  color: var(--tekst-cichy);
+  font-size: 1.15rem;
+}
+
+/* ramka „Dziś stoimy” */
+.dzis {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .25rem .6rem;
+  margin-bottom: 2rem;
+  padding: .9rem 1.2rem;
+  border: 1px solid rgba(198, 241, 53, .45);
+  border-radius: var(--promien-maly);
+  background-color: rgba(198, 241, 53, .07);
+}
+
+.dzis__etykieta {
+  color: var(--limonka);
+  font-weight: 700;
+}
+
+.dzis strong {
+  font-family: var(--font-naglowki);
+  font-size: 1.3rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.dzis span:last-child {
+  flex-basis: 100%;
+  color: var(--tekst-cichy);
+}
+
+.hero__przyciski {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.hero__foto {
+  width: 100%;
+  border: 1px solid var(--linia);
+  border-radius: var(--promien);
+  box-shadow: 0 0 0 6px rgba(255, 79, 154, .12), 0 30px 60px rgba(0, 0, 0, .45);
+}
+
+/* o nas – tekst + ramka z faktami */
+.o-nas {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 4rem;
+}
+
+.o-nas p {
+  color: var(--tekst-cichy);
+}
+
+.fakty {
+  margin: 0;
+  padding: 2rem;
+  border: 1px solid var(--linia);
+  border-radius: var(--promien);
+  background-color: var(--granat-2);
+  list-style: none;
+}
+
+.fakty li {
+  position: relative;
+  padding-left: 2.1rem;
+  font-weight: 600;
+}
+
+/* sąsiad (+): odstęp tylko między kolejnymi punktami */
+.fakty li + li {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--linia);
+}
+
+/* limonkowy znaczek – pseudoelement */
+.fakty li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: auto;
+  margin-top: .3em;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 50%;
+  background: var(--limonka) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23141A33' stroke-width='2.2'/%3E%3C/svg%3E") center / 75% no-repeat;
+}
+
+/* oferta – karty na granatowym tle */
+.oferta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+}
+
+.oferta__karta {
+  padding: 1.25rem 1.25rem 1.75rem;
+  border: 1px solid var(--linia);
+  border-radius: var(--promien);
+  background-color: var(--granat);
+  text-align: center;
+  transition: transform var(--przejscie), border-color var(--przejscie), box-shadow var(--przejscie);
+}
+
+.oferta__karta:hover {
+  border-color: var(--roz);
+  box-shadow: var(--poswiata-roz);
+  transform: translateY(-6px);
+}
+
+.oferta__karta img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  margin-bottom: 1.25rem;
+  border-radius: calc(var(--promien) - 6px);
+}
+
+.oferta__karta h3 {
+  margin-bottom: .5rem;
+}
+
+.oferta__karta p {
+  margin: 0 auto .75rem;
+  color: var(--tekst-cichy);
+  font-size: .98rem;
+}
+
+.cena {
+  margin: 0;
+  color: var(--limonka);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* pasek z cateringiem */
+.pasek {
+  padding: 4.5rem 0;
+  border-block: 1px solid var(--linia);
+  background:
+    linear-gradient(100deg, rgba(255, 79, 154, .18), rgba(198, 241, 53, .1)),
+    var(--granat-noc);
+}
+
+.pasek__wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.pasek h2 {
+  margin-bottom: .5rem;
+}
+
+.pasek p {
+  margin: 0;
+  color: var(--tekst-cichy);
+}
+
+.pasek .btn {
+  flex: none;
+}
+
 /* ---------- 11. Stopka ---------- */
 .stopka {
   padding: 4rem 0 1.5rem;
