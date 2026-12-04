@@ -1,0 +1,381 @@
+/* =========================================================
+   TACO LOCO – arkusz stylów
+   Styl „nocny street food”: granatowe tło, neonowa limonka
+   i róż, nagłówki Archivo Black, tekst Inter.
+
+   1. Zmienne
+   2. Style bazowe i dziedziczenie
+   3. Dostępność
+   4. Górny pasek i nagłówek
+   5. Przyciski
+   6. Sekcje wspólne i baner podstron
+   7. Strona główna
+   8. Menu
+   9. Lokalizacje
+   10. Catering
+   11. Stopka
+   12. Modale, toast, alert
+   13. Responsywność i preferencje użytkownika
+   ========================================================= */
+
+/* ---------- 1. Zmienne ---------- */
+:root {
+  --granat: #141A33;          /* główne tło */
+  --granat-2: #1C2445;        /* tło co drugiej sekcji, karty */
+  --granat-3: #27305A;        /* nagłówki tabel, okien */
+  --granat-noc: #0D1124;      /* górny pasek, stopka */
+  --limonka: #C6F135;         /* przyciski, ceny, akcenty */
+  --roz: #FF4F9A;             /* neon – logo, wyróżnienia */
+  --jasny: #F5F7FF;           /* tekst główny */
+  --tekst-cichy: #AEB6D6;     /* tekst drugoplanowy (kontrast 8:1 na granacie) */
+  --linia: rgba(245, 247, 255, .14);
+
+  --poswiata-limonka: 0 0 18px rgba(198, 241, 53, .45);
+  --poswiata-roz: 0 0 18px rgba(255, 79, 154, .5);
+
+  --font-naglowki: 'Archivo Black', 'Arial Black', Arial, sans-serif;
+  --font-tekst: 'Inter', 'Segoe UI', Roboto, Arial, sans-serif;
+
+  --promien-maly: 8px;
+  --promien: 20px;
+  --przejscie: .25s ease;
+}
+
+/* ---------- 2. Style bazowe ---------- */
+html {
+  scroll-behavior: smooth;
+}
+
+/* body ustawia krój, rozmiar i kolor – dziedziczy je cała strona */
+body {
+  font-family: var(--font-tekst);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--jasny);
+  background-color: var(--granat);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-naglowki);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -.01em;
+  color: inherit;
+  text-wrap: balance;   /* równe długości linii w nagłówkach */
+}
+
+h1 { font-size: clamp(2.3rem, 5vw, 3.7rem); }
+h2 { font-size: clamp(1.75rem, 3.2vw, 2.4rem); }
+h3 { font-size: 1.3rem; }
+
+p {
+  max-width: 68ch;
+  text-wrap: pretty;    /* bez pojedynczych słów w ostatniej linii */
+}
+
+a {
+  color: var(--limonka);
+  text-underline-offset: .2em;
+  transition: color var(--przejscie);
+}
+
+a:hover {
+  color: var(--roz);
+}
+
+/* selektor atrybutu – linki telefoniczne */
+a[href^="tel:"] {
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+::selection {
+  background-color: var(--roz);
+  color: var(--granat);
+}
+
+main [id] {
+  scroll-margin-top: 110px;
+}
+
+/* ---------- 3. Dostępność ---------- */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 2000;
+  padding: .6rem 1.2rem;
+  border-radius: 999px;
+  background-color: var(--limonka);
+  color: var(--granat);
+  font-weight: 700;
+  text-decoration: none;
+  transition: top var(--przejscie);
+}
+
+.skip-link:focus {
+  top: 1rem;
+  color: var(--granat);
+}
+
+:focus-visible {
+  outline: 3px solid var(--limonka);
+  outline-offset: 3px;
+}
+
+/* ---------- 4. Górny pasek i nagłówek ---------- */
+.pasek-info {
+  background-color: var(--granat-noc);
+  color: var(--tekst-cichy);
+  font-size: .9rem;
+}
+
+.pasek-info__wrap {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  min-height: 40px;
+}
+
+.pasek-info p {
+  margin: 0;
+}
+
+.pasek-info .bi {
+  margin-right: .4rem;
+  color: var(--limonka);
+}
+
+.pasek-info a {
+  color: var(--jasny);
+}
+
+.pasek-info a:hover {
+  color: var(--roz);
+}
+
+.pasek-info__social {
+  display: flex;
+  gap: 1rem;
+  margin-left: auto;
+}
+
+.pasek-info__social a {
+  font-size: 1.05rem;
+}
+
+.naglowek {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid var(--linia);
+  background-color: rgba(20, 26, 51, .92);
+  backdrop-filter: blur(10px);
+}
+
+/* logo jak neon w ramce */
+.logo {
+  margin: .9rem 0;
+  padding: .35rem .9rem;
+  border: 2px solid var(--roz);
+  border-radius: var(--promien-maly);
+  color: var(--roz) !important;
+  font-family: var(--font-naglowki);
+  font-size: 1.25rem;
+  line-height: 1;
+  letter-spacing: .02em;
+  text-shadow: 0 0 10px rgba(255, 79, 154, .7);
+  box-shadow: var(--poswiata-roz), inset 0 0 12px rgba(255, 79, 154, .25);
+  transition: box-shadow var(--przejscie), text-shadow var(--przejscie);
+}
+
+.logo:hover {
+  text-shadow: 0 0 16px rgba(255, 79, 154, 1);
+  box-shadow: 0 0 30px rgba(255, 79, 154, .75), inset 0 0 16px rgba(255, 79, 154, .4);
+}
+
+/* selektor potomka – tylko linki w nawigacji nagłówka */
+.naglowek .nav-link {
+  position: relative;
+  padding: .5rem 1rem !important;
+  color: var(--tekst-cichy);
+  font-weight: 600;
+  transition: color var(--przejscie);
+}
+
+/* limonkowa kropka pod linkiem – pseudoelement */
+.naglowek .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -.1rem;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background-color: var(--limonka);
+  box-shadow: var(--poswiata-limonka);
+  opacity: 0;
+  transform: scale(0);
+  transition: opacity var(--przejscie), transform var(--przejscie);
+}
+
+.naglowek .nav-link:hover::after,
+.naglowek .nav-link[aria-current="page"]::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.naglowek .nav-link:hover,
+.naglowek .nav-link[aria-current="page"] {
+  color: var(--jasny);
+}
+
+/* link „Menu” jako limonkowa pigułka */
+.naglowek .nav-cta {
+  margin-left: .75rem;
+  padding: .5rem 1.4rem !important;
+  border-radius: 999px;
+  background-color: var(--limonka);
+  color: var(--granat);
+  font-weight: 700;
+  transition: box-shadow var(--przejscie), background-color var(--przejscie);
+}
+
+.naglowek .nav-cta::after {
+  display: none;
+}
+
+.naglowek .nav-cta:hover,
+.naglowek .nav-cta[aria-current="page"] {
+  color: var(--granat);
+  box-shadow: var(--poswiata-limonka);
+}
+
+.navbar-toggler {
+  border: 1px solid var(--linia);
+  border-radius: var(--promien-maly);
+}
+
+/* ---------- 5. Przyciski ---------- */
+.btn-szyld,
+.btn-kontur {
+  padding: .8rem 1.8rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font-weight: 700;
+  transition: background-color var(--przejscie), color var(--przejscie),
+              border-color var(--przejscie), box-shadow var(--przejscie), transform var(--przejscie);
+}
+
+.btn-szyld {
+  background-color: var(--limonka);
+  border-color: var(--limonka);
+  color: var(--granat);
+}
+
+.btn-szyld:hover,
+.btn-szyld:focus-visible {
+  background-color: var(--limonka);
+  border-color: var(--limonka);
+  color: var(--granat);
+  box-shadow: var(--poswiata-limonka);
+  transform: translateY(-2px);
+}
+
+.btn-kontur {
+  background-color: transparent;
+  border-color: var(--linia);
+  color: var(--jasny);
+}
+
+.btn-kontur:hover,
+.btn-kontur:focus-visible {
+  border-color: var(--roz);
+  color: var(--jasny);
+  box-shadow: var(--poswiata-roz);
+  transform: translateY(-2px);
+}
+
+/* ---------- 11. Stopka ---------- */
+.stopka {
+  padding: 4rem 0 1.5rem;
+  border-top: 1px solid var(--linia);
+  background-color: var(--granat-noc);
+  color: var(--tekst-cichy);
+}
+
+.stopka__siatka {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.stopka h2 {
+  margin-bottom: .85rem;
+  color: var(--limonka);
+  font-size: 1.15rem;
+}
+
+.stopka address,
+.stopka ul {
+  margin: 0;
+  padding: 0;
+  font-style: normal;
+  list-style: none;
+}
+
+.stopka p {
+  margin: 0;
+}
+
+.stopka p + p {
+  margin-top: .3rem;
+}
+
+.stopka a {
+  color: var(--jasny);
+  text-decoration: none;
+}
+
+.stopka a:hover {
+  color: var(--roz);
+}
+
+.social {
+  display: flex;
+  gap: .75rem;
+}
+
+.social a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--linia);
+  border-radius: 50%;
+  font-size: 1.15rem;
+  transition: border-color var(--przejscie), box-shadow var(--przejscie), color var(--przejscie);
+}
+
+.social a:hover,
+.social a:focus-visible {
+  border-color: var(--roz);
+  box-shadow: var(--poswiata-roz);
+  color: var(--roz);
+}
+
+.stopka__dol {
+  max-width: none;
+  margin-top: 3rem !important;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--linia);
+  font-size: .88rem;
+  text-align: center;
+}
+
