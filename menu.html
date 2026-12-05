@@ -201,6 +201,29 @@
     </div>
   </main>
 
+  <!-- Modal Bootstrap – szczegóły dania (wypełniany przez js/main.js) -->
+  <div class="modal fade" id="modalDanie" tabindex="-1" aria-labelledby="modalDanieTytul" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-fullscreen-sm-down">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="modalDanieTytul">Danie</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zamknij"></button>
+        </div>
+        <div class="modal-body">
+          <img id="modalDanieImg" class="img-fluid rounded mb-3" src="img/taco-al-pastor.jpg" alt="" width="800" height="600">
+          <p class="cena fs-5" id="modalDanieCena"></p>
+          <h3>Składniki</h3>
+          <p id="modalDanieSkladniki"></p>
+          <h3>Alergeny</h3>
+          <p id="modalDanieAlergeny"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-kontur" data-bs-dismiss="modal">Zamknij</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <footer class="stopka">
     <div class="container">
       <div class="stopka__siatka">

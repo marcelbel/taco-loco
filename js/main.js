@@ -44,4 +44,21 @@ document.addEventListener('DOMContentLoaded', () => {
     wiersz.setAttribute('aria-current', 'date');
   }
 
+  // Menu – modal ze szczegółami dania
+  const modalDanie = document.getElementById('modalDanie');
+  if (modalDanie) {
+    modalDanie.addEventListener('show.bs.modal', (e) => {
+      const przycisk = e.relatedTarget;
+      const pozycja = przycisk.closest('.pozycja');
+      const img = modalDanie.querySelector('#modalDanieImg');
+
+      modalDanie.querySelector('#modalDanieTytul').textContent = przycisk.textContent;
+      img.src = przycisk.dataset.img;
+      img.alt = przycisk.dataset.alt;
+      modalDanie.querySelector('#modalDanieCena').textContent = pozycja.querySelector('.cena').textContent;
+      modalDanie.querySelector('#modalDanieSkladniki').textContent = przycisk.dataset.skladniki;
+      modalDanie.querySelector('#modalDanieAlergeny').textContent = przycisk.dataset.alergeny;
+    });
+  }
+
 });
