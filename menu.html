@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pl" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Menu food trucka Taco Loco: tacos, burrito, nachos i napoje. Ceny, składniki i alergeny.">
+  <title>Menu – Taco Loco</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <a class="skip-link" href="#tresc">Przejdź do treści</a>
+
+  <div class="pasek-info">
+    <div class="container pasek-info__wrap">
+      <p><i class="bi bi-geo-alt-fill" aria-hidden="true"></i><span id="pasek-dzis">Dziś: Zabłocie, 12:00–20:00</span></p>
+      <p class="pasek-info__telefon"><i class="bi bi-telephone-fill" aria-hidden="true"></i><a href="tel:+48500600700">+48 500 600 700</a></p>
+      <div class="pasek-info__social">
+        <a href="#" aria-label="Taco Loco na Facebooku"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+        <a href="#" aria-label="Taco Loco na Instagramie"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <header class="naglowek">
+    <nav class="navbar navbar-expand-lg py-0" aria-label="Menu główne">
+      <div class="container">
+        <a class="navbar-brand logo" href="index.html" aria-label="Taco Loco – strona główna">Taco Loco</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nawigacja"
+                aria-controls="nawigacja" aria-expanded="false" aria-label="Pokaż lub ukryj menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="nawigacja">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="index.html">Strona główna</a></li>
+            <li class="nav-item"><a class="nav-link" href="lokalizacje.html">Lokalizacje</a></li>
+            <li class="nav-item"><a class="nav-link" href="catering.html">Catering</a></li>
+            <li class="nav-item"><a class="nav-link nav-cta" href="menu.html" aria-current="page">Menu</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="tresc" class="tlo-alt">
+    <section class="baner" aria-labelledby="menu-tytul">
+      <div class="container">
+        <h1 id="menu-tytul">Menu</h1>
+        <p>Wszystko przygotowujemy na bieżąco. Kliknij nazwę dania, żeby zobaczyć składniki i alergeny.</p>
+      </div>
+    </section>
+
+    <div class="container sekcja">
+      <nav aria-label="Kategorie menu">
+        <ul class="kategorie-nav">
+          <li><a href="#tacos">Tacos</a></li>
+          <li><a href="#burrito">Burrito</a></li>
+          <li><a href="#nachos">Nachos</a></li>
+          <li><a href="#napoje">Napoje</a></li>
+        </ul>
+      </nav>
+
+      <div class="tablica">
+        <section class="kategoria" aria-labelledby="tacos">
+          <img class="kategoria__foto" src="img/kategoria-tacos.jpg" width="800" height="600" loading="lazy" alt="Trzy tacos z wołowiną, cebulą i kolendrą">
+          <h2 id="tacos">Tacos</h2>
+          <ul class="pozycje">
+            <li class="pozycja">
+              <div class="pozycja__naglowek">
+                <h3><button type="button" class="pozycja__btn" data-bs-toggle="modal" data-bs-target="#modalDanie"
+                        data-img="img/taco-al-pastor.jpg" data-alt="Trzy tacos al pastor z cebulą i kolendrą na talerzu"
+                        data-skladniki="tortilla kukurydziana, wieprzowina, achiote, ananas, cebula, kolendra, salsa roja" data-alergeny="brak głównych alergenów (tortilla bezglutenowa)">Taco al pastor</button></h3>
+                <p class="cena">18 zł</p>
+              </div>
+              <p class="pozycja__opis">Wieprzowina marynowana w achiote, grillowany ananas, cebula i kolendra.</p>
+              <ul class="odznaki"><li class="odznaka odznaka--ostre">ostre</li></ul>
+            </li>
+            <li class="pozycja pozycja--nowa">
+              <div class="pozycja__naglowek">
+                <h3><button type="button" class="pozycja__btn" data-bs-toggle="modal" data-bs-target="#modalDanie"
+                        data-img="img/taco-kurczak.jpg" data-alt="Dwa tacos z kurczakiem i limonką na talerzu"
+                        data-skladniki="tortilla kukurydziana, kurczak, chipotle, kukurydza, kwaśna śmietana, limonka" data-alergeny="mleko">Taco z kurczakiem</button></h3>
+                <p class="cena">17 zł</p>
+              </div>
+              <p class="pozycja__opis">Kurczak w sosie chipotle, pieczona kukurydza, kwaśna śmietana i limonka.</p>
+            </li>
+            <li class="pozycja">
+              <div class="pozycja__naglowek">
+                <h3><button type="button" class="pozycja__btn" data-bs-toggle="modal" data-bs-target="#modalDanie"
+                        data-img="img/taco-wege.jpg" data-alt="Tacos z warzywami i świeżą kolendrą"
+                        data-skladniki="tortilla kukurydziana, papryka, cukinia, czarna fasola, awokado, pomidor, cebula" data-alergeny="brak">Taco wege</button></h3>
+                <p class="cena">16 zł</p>
+              </div>
+              <p class="pozycja__opis">Grillowana papryka i cukinia, czarna fasola, guacamole i pico de gallo.</p>
+              <ul class="odznaki"><li class="odznaka odznaka--wege">wege</li></ul>
+            </li>
+          </ul>
+        </section>
+        <section class="kategoria" aria-labelledby="burrito">
+          <img class="kategoria__foto" src="img/burrito-fasola.jpg" width="800" height="600" loading="lazy" alt="Dwie połówki burrito z warzywami">
+          <h2 id="burrito">Burrito</h2>
+          <ul class="pozycje">
+            <li class="pozycja">
+              <div class="pozycja__naglowek">
+                <h3><button type="button" class="pozycja__btn" data-bs-toggle="modal" data-bs-target="#modalDanie"
+                        data-img="img/burrito-wolowe.jpg" data-alt="Przekrojone burrito z wołowiną i ryżem, obok frytki z tortilli"
+                        data-skladniki="tortilla pszenna, wołowina, ryż, fasola, ser cheddar, salsa habanero" data-alergeny="gluten, mleko">Burrito wołowe</button></h3>
+                <p class="cena">29 zł</p>
+              </div>
+              <p class="pozycja__opis">Duszona wołowina, ryż z limonką, fasola, ser i salsa habanero.</p>
+              <ul class="odznaki"><li class="odznaka odznaka--ostre">ostre</li></ul>
+            </li>
+            <li class="pozycja">
+              <div class="pozycja__naglowek">
+                <h3><button type="button" class="pozycja__btn" data-bs-toggle="modal" data-bs-target="#modalDanie"
+                        data-img="img/burrito-fasola.jpg" data-alt="Dwie połówki burrito z fasolą i warzywami"
+                        data-skladniki="tortilla pszenna, czarna fasola, ryż, papryka, awokado, salsa verde" data-alergeny="gluten">Burrito z fasolą</button></h3>
+                <p class="cena">25 zł</p>
+              </div>
+              <p class="pozycja__opis">Czarna fasola, ryż, pieczone warzywa, guacamole i salsa verde.</p>
+              <ul class="odznaki"><li class="odznaka odznaka--wege">wege</li></ul>
+            </li>
+            <li class="pozycja">
+              <div class="pozycja__naglowek">
+                <h3><button type="button" class="pozycja__btn" data-bs-toggle="modal" data-bs-target="#modalDanie"
+                        data-img="img/burrito-bbq.jpg" data-alt="Przekrojone burrito trzymane w dłoni"
+                        data-skladniki="tortilla pszenna, wieprzowina, sos BBQ, kapusta, marchew, majonez, cebulka" data-alergeny="gluten, jaja, gorczyca">Burrito BBQ</button></h3>
+                <p class="cena">28 zł</p>
+              </div>
+              <p class="pozycja__opis">Szarpana wieprzowina w sosie BBQ, coleslaw i chrupiąca cebulka.</p>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="stopka">
+    <div class="container">
+      <div class="stopka__siatka">
+        <section aria-labelledby="stopka-kontakt">
+          <h2 id="stopka-kontakt">Kontakt</h2>
+          <address>
+            <p><a href="tel:+48500600700">+48 500 600 700</a></p>
+            <p><a href="mailto:hola@tacoloco.pl">hola@tacoloco.pl</a></p>
+            <p>Kraków i okolice do 50 km</p>
+          </address>
+        </section>
+        <section aria-labelledby="stopka-godziny">
+          <h2 id="stopka-godziny">Godziny otwarcia</h2>
+          <ul>
+            <li>Poniedziałek–czwartek: 11:00–20:00</li>
+            <li>Piątek i sobota: 12:00–23:00</li>
+            <li>Niedziela: zamknięte</li>
+          </ul>
+        </section>
+        <section aria-labelledby="stopka-social">
+          <h2 id="stopka-social">Obserwuj nas</h2>
+          <div class="social">
+            <a href="#" aria-label="Taco Loco na Instagramie"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+            <a href="#" aria-label="Taco Loco na Facebooku"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+            <a href="#" aria-label="Taco Loco na TikToku"><i class="bi bi-tiktok" aria-hidden="true"></i></a>
+          </div>
+        </section>
+      </div>
+      <p class="stopka__dol">© 2026 Taco Loco. Projekt zaliczeniowy z Technik WWW.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
