@@ -790,3 +790,67 @@ main [id] {
   text-align: center;
 }
 
+/* ---------- 12. Modale, toast, alert ---------- */
+.modal-content {
+  overflow: hidden;
+  border: 1px solid var(--linia);
+  border-radius: var(--promien);
+  background-color: var(--granat-2);
+  color: var(--jasny);
+}
+
+.modal-header {
+  border-bottom: 2px solid var(--roz);
+  background-color: var(--granat-3);
+}
+
+.modal-title {
+  font-family: var(--font-naglowki);
+  font-size: 1.5rem;
+}
+
+.modal-body h3 {
+  margin: 1.25rem 0 .25rem;
+  color: var(--limonka);
+  font-size: 1.05rem;
+}
+
+.modal-body p {
+  margin: 0;
+}
+
+.modal-footer {
+  border-top-color: var(--linia);
+}
+
+.toast {
+  border: 1px solid var(--linia);
+  border-left: 5px solid var(--limonka);
+  border-radius: var(--promien-maly);
+  background-color: var(--granat-2);
+  color: var(--jasny);
+}
+
+.toast-header {
+  background-color: var(--granat-3);
+  color: var(--jasny);
+}
+
+.alert-pogoda {
+  display: flex;
+  align-items: flex-start;
+  gap: .9rem;
+  margin-top: 3rem;
+  border: 1px solid var(--linia);
+  border-left: 5px solid var(--roz);
+  border-radius: var(--promien-maly);
+  background-color: var(--granat-2);
+  color: var(--jasny);
+}
+
+.alert-pogoda .bi {
+  color: var(--roz);
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+
