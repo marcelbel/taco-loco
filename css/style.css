@@ -813,6 +813,170 @@ main [id] {
   font-weight: 700;
 }
 
+/* ---------- 10. Catering ---------- */
+/* cennik pakietów */
+.cennik {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cennik li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .1rem 1.5rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--linia);
+  border-radius: var(--promien);
+  background-color: var(--granat);
+  transition: border-color var(--przejscie), box-shadow var(--przejscie);
+}
+
+.cennik li + li {
+  margin-top: 1rem;
+}
+
+.cennik li:hover {
+  border-color: var(--limonka);
+}
+
+.cennik h3 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.cennik p {
+  grid-column: 1;
+  margin: 0;
+  color: var(--tekst-cichy);
+}
+
+.cennik .cena {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  color: var(--limonka);
+  font-size: 1.2rem;
+}
+
+.cennik__polecany {
+  border-color: var(--roz) !important;
+  box-shadow: var(--poswiata-roz);
+}
+
+.cennik__polecany::after {
+  content: "Najczęściej wybierany";
+  position: absolute;
+  top: -.8rem;
+  right: 1.25rem;
+  padding: .1rem .7rem;
+  border-radius: 999px;
+  background-color: var(--roz);
+  color: var(--granat);
+  font-size: .75rem;
+  font-weight: 700;
+}
+
+/* akordeon FAQ (Bootstrap) */
+.accordion {
+  --bs-accordion-bg: var(--granat);
+  --bs-accordion-color: var(--jasny);
+  --bs-accordion-border-color: var(--linia);
+  --bs-accordion-border-radius: var(--promien-maly);
+  --bs-accordion-inner-border-radius: var(--promien-maly);
+  --bs-accordion-btn-bg: var(--granat);
+  --bs-accordion-btn-color: var(--jasny);
+}
+
+.accordion-button {
+  font-weight: 600;
+}
+
+/* :not() – rozwinięte pytanie */
+.accordion-button:not(.collapsed) {
+  background-color: var(--limonka);
+  color: var(--granat);
+  box-shadow: none;
+}
+
+.accordion-button:not(.collapsed)::after {
+  filter: brightness(0);
+}
+
+.accordion-button:focus {
+  box-shadow: 0 0 0 3px rgba(198, 241, 53, .45);
+}
+
+.accordion-body {
+  color: var(--tekst-cichy);
+}
+
+/* formularz */
+.formularz {
+  padding: 2.25rem;
+  border: 1px solid var(--linia);
+  border-radius: var(--promien);
+  background-color: var(--granat);
+}
+
+.formularz h3 {
+  margin-bottom: 1.5rem;
+  font-size: 1.6rem;
+}
+
+.formularz .form-label,
+.formularz .form-check-label {
+  font-weight: 600;
+}
+
+/* rodzeństwo ogólne (~): po zaznaczeniu zgody jej etykieta zmienia kolor */
+.formularz .form-check-input:checked ~ .form-check-label {
+  color: var(--limonka);
+  transition: color var(--przejscie);
+}
+
+/* gwiazdka przy polach wymaganych */
+.formularz .wymagane::after {
+  content: " *";
+  color: var(--roz);
+}
+
+.formularz .form-control,
+.formularz .form-select {
+  padding: .75rem 1rem;
+  border: 1px solid var(--linia);
+  border-radius: var(--promien-maly);
+  background-color: var(--granat-noc);
+  color: var(--jasny);
+  transition: border-color var(--przejscie), box-shadow var(--przejscie);
+}
+
+.formularz .form-control:hover,
+.formularz .form-select:hover {
+  border-color: rgba(245, 247, 255, .35);
+}
+
+.formularz .form-control:focus,
+.formularz .form-select:focus {
+  border-color: var(--limonka);
+  box-shadow: 0 0 0 3px rgba(198, 241, 53, .25);
+}
+
+.formularz .form-control::placeholder {
+  color: #8C94B8;
+}
+
+.formularz .form-text {
+  color: var(--tekst-cichy);
+}
+
+/* selektor atrybutu */
+.formularz input[type="checkbox"]:checked {
+  border-color: var(--limonka);
+  background-color: var(--limonka);
+}
+
 /* ---------- 11. Stopka ---------- */
 .stopka {
   padding: 4rem 0 1.5rem;
