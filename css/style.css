@@ -713,6 +713,106 @@ main [id] {
 .odznaka--ostre::before { content: "🌶 "; }
 .odznaka--wege::before  { content: "🌱 "; }
 
+/* ---------- 9. Lokalizacje ---------- */
+.lokalizacje {
+  display: flex;
+  align-items: flex-start;
+  gap: 3rem;
+}
+
+/* selektor dziecka – oba bloki dzielą szerokość */
+.lokalizacje > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.grafik {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: var(--promien);
+  background-color: var(--granat);
+  font-variant-numeric: tabular-nums;
+}
+
+.grafik caption {
+  caption-side: top;
+  padding: 0 0 1rem;
+  color: var(--jasny);
+  font-family: var(--font-naglowki);
+  font-size: 1.75rem;
+}
+
+.grafik th {
+  padding: .9rem 1rem;
+  background-color: var(--granat-3);
+  color: var(--limonka);
+  font-weight: 700;
+}
+
+.grafik td {
+  padding: .85rem 1rem;
+  border-bottom: 1px solid var(--linia);
+  vertical-align: top;
+}
+
+.grafik td:last-child {
+  white-space: nowrap;
+}
+
+.grafik td small {
+  display: block;
+  color: var(--tekst-cichy);
+  font-size: .9rem;
+}
+
+.grafik tbody tr {
+  transition: background-color var(--przejscie);
+}
+
+.grafik tbody tr:nth-child(even) {
+  background-color: rgba(245, 247, 255, .03);
+}
+
+.grafik tbody tr:hover {
+  background-color: rgba(255, 79, 154, .1);
+}
+
+.grafik tbody tr.dzisiaj {
+  background-color: var(--limonka);
+  color: var(--granat);
+  font-weight: 700;
+}
+
+.grafik tbody tr.dzisiaj small {
+  color: var(--granat);
+}
+
+.grafik tr.dzisiaj td:first-child::after {
+  content: "dziś";
+  display: inline-block;
+  margin-left: .5rem;
+  padding: 0 .5rem;
+  border-radius: 999px;
+  background-color: var(--granat);
+  color: var(--limonka);
+  font-size: .75rem;
+}
+
+.mapa iframe {
+  display: block;
+  width: 100%;
+  height: 470px;
+  border: 1px solid var(--linia);
+  border-radius: var(--promien);
+}
+
+.mapa a {
+  display: inline-block;
+  margin-top: .75rem;
+  font-weight: 700;
+}
+
 /* ---------- 11. Stopka ---------- */
 .stopka {
   padding: 4rem 0 1.5rem;
