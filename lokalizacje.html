@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pl" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Grafik tygodniowy i mapa postojów food trucka Taco Loco w Krakowie.">
+  <title>Lokalizacje – Taco Loco</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <a class="skip-link" href="#tresc">Przejdź do treści</a>
+
+  <div class="pasek-info">
+    <div class="container pasek-info__wrap">
+      <p><i class="bi bi-geo-alt-fill" aria-hidden="true"></i><span id="pasek-dzis">Dziś: Zabłocie, 12:00–20:00</span></p>
+      <p class="pasek-info__telefon"><i class="bi bi-telephone-fill" aria-hidden="true"></i><a href="tel:+48500600700">+48 500 600 700</a></p>
+      <div class="pasek-info__social">
+        <a href="#" aria-label="Taco Loco na Facebooku"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+        <a href="#" aria-label="Taco Loco na Instagramie"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <header class="naglowek">
+    <nav class="navbar navbar-expand-lg py-0" aria-label="Menu główne">
+      <div class="container">
+        <a class="navbar-brand logo" href="index.html" aria-label="Taco Loco – strona główna">Taco Loco</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nawigacja"
+                aria-controls="nawigacja" aria-expanded="false" aria-label="Pokaż lub ukryj menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="nawigacja">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="index.html">Strona główna</a></li>
+            <li class="nav-item"><a class="nav-link" href="lokalizacje.html" aria-current="page">Lokalizacje</a></li>
+            <li class="nav-item"><a class="nav-link" href="catering.html">Catering</a></li>
+            <li class="nav-item"><a class="nav-link nav-cta" href="menu.html">Menu</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="tresc">
+    <section class="baner" aria-labelledby="lok-tytul">
+      <div class="container">
+        <h1 id="lok-tytul">Gdzie nas znajdziesz</h1>
+        <p>Każdego dnia parkujemy w innym miejscu Krakowa. Dzisiejszy postój jest zaznaczony w grafiku.</p>
+      </div>
+    </section>
+
+    <section class="sekcja" aria-labelledby="grafik-tytul">
+      <div class="container">
+        <h2 class="visually-hidden" id="grafik-tytul">Grafik i mapa</h2>
+        <div class="lokalizacje">
+          <div>
+            <table class="grafik">
+              <caption>Ten tydzień</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Dzień</th>
+                  <th scope="col">Miejsce</th>
+                  <th scope="col">Godziny</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-dzien="1"><td>Poniedziałek</td><td data-etykieta="Miejsce">Kampus Ruczaj<small>przed Wydziałem Matematyki i Informatyki UJ</small></td><td data-etykieta="Godziny">11:00–16:00</td></tr>
+                <tr data-dzien="2"><td>Wtorek</td><td data-etykieta="Miejsce">Park Jordana<small>przy wejściu od al. 3 Maja</small></td><td data-etykieta="Godziny">12:00–18:00</td></tr>
+                <tr data-dzien="3"><td>Środa</td><td data-etykieta="Miejsce">Rynek Główny<small>od strony ul. Siennej</small></td><td data-etykieta="Godziny">11:00–19:00</td></tr>
+                <tr data-dzien="4"><td>Czwartek</td><td data-etykieta="Miejsce">Zabłocie<small>przy Fabryce Schindlera</small></td><td data-etykieta="Godziny">12:00–20:00</td></tr>
+                <tr data-dzien="5"><td>Piątek</td><td data-etykieta="Miejsce">Plac Nowy<small>na Kazimierzu, obok okrąglaka</small></td><td data-etykieta="Godziny">16:00–23:00</td></tr>
+                <tr data-dzien="6"><td>Sobota</td><td data-etykieta="Miejsce">Bulwary Wiślane<small>pod Wawelem, przy przystani</small></td><td data-etykieta="Godziny">12:00–22:00</td></tr>
+                <tr data-dzien="0"><td>Niedziela</td><td data-etykieta="Miejsce">Zamknięte<small>odpoczywamy i robimy zakupy</small></td><td data-etykieta="Godziny">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="mapa">
+            <iframe title="Mapa Krakowa z okolicą naszych postojów"
+                    src="https://www.openstreetmap.org/export/embed.html?bbox=19.89%2C50.02%2C19.99%2C50.08&amp;layer=mapnik&amp;marker=50.0617%2C19.9373"
+                    loading="lazy"></iframe>
+            <a href="https://www.openstreetmap.org/?mlat=50.0617&amp;mlon=19.9373#map=14/50.0617/19.9373"
+               target="_blank" rel="noopener">Otwórz mapę w nowej karcie</a>
+          </div>
+        </div>
+
+        <div class="alert alert-pogoda" role="note">
+          <i class="bi bi-cloud-rain" aria-hidden="true"></i>
+          <p class="mb-0">Gdy pada albo mocno wieje, możemy zmienić miejsce. Zmiany publikujemy rano na Instagramie.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pasek" aria-labelledby="catering-tytul">
+      <div class="container pasek__wrap">
+        <div>
+          <h2 id="catering-tytul">Chcesz, żebyśmy przyjechali do Ciebie?</h2>
+          <p>Przyjedziemy na urodziny, piknik firmowy albo wesele, do 50 km od Krakowa.</p>
+        </div>
+        <a class="btn btn-szyld btn-lg" href="catering.html#catering">Zapytaj o catering</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="stopka">
+    <div class="container">
+      <div class="stopka__siatka">
+        <section aria-labelledby="stopka-kontakt">
+          <h2 id="stopka-kontakt">Kontakt</h2>
+          <address>
+            <p><a href="tel:+48500600700">+48 500 600 700</a></p>
+            <p><a href="mailto:hola@tacoloco.pl">hola@tacoloco.pl</a></p>
+            <p>Kraków i okolice do 50 km</p>
+          </address>
+        </section>
+        <section aria-labelledby="stopka-godziny">
+          <h2 id="stopka-godziny">Godziny otwarcia</h2>
+          <ul>
+            <li>Poniedziałek–czwartek: 11:00–20:00</li>
+            <li>Piątek i sobota: 12:00–23:00</li>
+            <li>Niedziela: zamknięte</li>
+          </ul>
+        </section>
+        <section aria-labelledby="stopka-social">
+          <h2 id="stopka-social">Obserwuj nas</h2>
+          <div class="social">
+            <a href="#" aria-label="Taco Loco na Instagramie"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+            <a href="#" aria-label="Taco Loco na Facebooku"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+            <a href="#" aria-label="Taco Loco na TikToku"><i class="bi bi-tiktok" aria-hidden="true"></i></a>
+          </div>
+        </section>
+      </div>
+      <p class="stopka__dol">© 2026 Taco Loco. Projekt zaliczeniowy z Technik WWW.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
