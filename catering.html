@@ -113,10 +113,79 @@
             </div>
           </div>
 
+          <div class="col-lg-7">
+            <form class="formularz needs-validation" id="formCatering" novalidate>
+              <h3>Zapytanie o catering</h3>
+              <div class="row g-3">
+                <div class="col-12">
+                  <label for="imie" class="form-label wymagane">Imię i nazwisko</label>
+                  <input type="text" class="form-control" id="imie" name="imie" autocomplete="name" placeholder="np. Anna Kowalska" required>
+                  <div class="invalid-feedback">Podaj imię i nazwisko.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="email" class="form-label wymagane">E-mail</label>
+                  <input type="email" class="form-control" id="email" name="email" autocomplete="email" placeholder="anna@example.com" required>
+                  <div class="invalid-feedback">Podaj poprawny adres e-mail.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="telefon" class="form-label">Telefon</label>
+                  <input type="tel" class="form-control" id="telefon" name="telefon" autocomplete="tel" placeholder="500 600 700"
+                         pattern="[0-9 +\-]{9,15}" aria-describedby="telefonPomoc">
+                  <div id="telefonPomoc" class="form-text">Opcjonalnie – oddzwonimy szybciej.</div>
+                  <div class="invalid-feedback">Numer może zawierać tylko cyfry, spacje i znak +.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="data" class="form-label wymagane">Data wydarzenia</label>
+                  <input type="date" class="form-control" id="data" name="data" required>
+                  <div class="invalid-feedback">Wybierz datę (nie wcześniejszą niż dziś).</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="osoby" class="form-label wymagane">Liczba osób</label>
+                  <input type="number" class="form-control" id="osoby" name="osoby" min="10" max="300" placeholder="10–300" required>
+                  <div class="invalid-feedback">Obsługujemy od 10 do 300 osób.</div>
+                </div>
+                <div class="col-12">
+                  <label for="pakiet" class="form-label wymagane">Pakiet</label>
+                  <select class="form-select" id="pakiet" name="pakiet" required>
+                    <option value="" selected disabled>Wybierz pakiet…</option>
+                    <option value="maly">Mały (10–20 osób)</option>
+                    <option value="sredni">Średni (20–50 osób)</option>
+                    <option value="duzy">Duży (50+ osób)</option>
+                  </select>
+                  <div class="invalid-feedback">Wybierz pakiet.</div>
+                </div>
+                <div class="col-12">
+                  <label for="uwagi" class="form-label">Uwagi</label>
+                  <textarea class="form-control" id="uwagi" name="uwagi" rows="4" placeholder="Alergie, opcje wege, miejsce imprezy…"></textarea>
+                </div>
+                <div class="col-12">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="zgoda" name="zgoda" required>
+                    <label class="form-check-label wymagane" for="zgoda">Zgadzam się na kontakt w sprawie oferty</label>
+                    <div class="invalid-feedback">Potrzebujemy zgody, żeby odpowiedzieć.</div>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-szyld btn-lg">Wyślij zapytanie</button>
+                </div>
+              </div>
+            </form>
+          </div>
         </div>
       </div>
     </section>
   </main>
+
+  <!-- Toast Bootstrap – potwierdzenie wysłania formularza -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="toastWyslano" class="toast" role="status" aria-live="polite" aria-atomic="true">
+      <div class="toast-header">
+        <strong class="me-auto">Taco Loco</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Zamknij"></button>
+      </div>
+      <div class="toast-body">Zapytanie wysłane. Odpowiemy na podany e-mail w ciągu 24 godzin.</div>
+    </div>
+  </div>
 
   <footer class="stopka">
     <div class="container">

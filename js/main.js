@@ -61,4 +61,21 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Formularz cateringu – walidacja Bootstrap + komunikat
+  const form = document.getElementById('formCatering');
+  if (form) {
+    form.querySelector('#data').min = new Date().toISOString().split('T')[0];
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        form.classList.add('was-validated');
+        form.querySelector(':invalid').focus();
+        return;
+      }
+      form.reset();
+      form.classList.remove('was-validated');
+      bootstrap.Toast.getOrCreateInstance(document.getElementById('toastWyslano')).show();
+    });
+  }
 });
