@@ -1118,3 +1118,171 @@ main [id] {
   line-height: 1.2;
 }
 
+/* ---------- 13. Responsywność ---------- */
+/* tablet */
+@media (max-width: 991.98px) {
+  .hero__siatka,
+  .o-nas,
+  .tablica {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__foto {
+    max-width: 560px;
+  }
+
+  .oferta {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .oferta__karta:last-child {
+    display: none;   /* na tablecie wystarczą dwie karty */
+  }
+
+  .lokalizacje {
+    flex-direction: column;
+  }
+
+  .lokalizacje > * {
+    width: 100%;
+  }
+
+  .pasek__wrap {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .stopka__siatka {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .naglowek .navbar-nav {
+    padding: .75rem 0 1.25rem;
+  }
+
+  .naglowek .nav-link::after {
+    left: .4rem;
+    bottom: 50%;
+    margin: 0 0 -3px;
+  }
+
+  .naglowek .nav-cta {
+    align-self: flex-start;
+    margin: .5rem 0 0 1rem;
+  }
+}
+
+/* telefon */
+@media (max-width: 575.98px) {
+  .sekcja {
+    padding-block: 3.5rem;
+  }
+
+  .hero {
+    padding: 3rem 0 3.5rem;
+  }
+
+  /* na telefonie zdjęcie w hero jest zbędne – liczy się miejsce i godziny */
+  .hero__foto {
+    display: none;
+  }
+
+  .hero__przyciski .btn {
+    width: 100%;
+  }
+
+  /* w górnym pasku zostaje tylko dzisiejsze miejsce */
+  .pasek-info__telefon,
+  .pasek-info__social {
+    display: none !important;
+  }
+
+  .logo {
+    font-size: 1.1rem;
+  }
+
+  .oferta,
+  .stopka__siatka {
+    grid-template-columns: 1fr;
+  }
+
+  .oferta__karta:last-child {
+    display: block;
+  }
+
+  .kategoria {
+    padding: 1.25rem;
+  }
+
+  .kategorie-nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: .5rem;
+  }
+
+  /* tabela grafiku zamienia się w listę */
+  .grafik thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .grafik tr {
+    display: block;
+    padding: .75rem 1rem;
+    border-bottom: 1px solid var(--linia);
+  }
+
+  .grafik td {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+
+  .grafik td:first-child {
+    font-weight: 700;
+  }
+
+  .grafik td[data-etykieta="Godziny"]::before {
+    content: attr(data-etykieta) ": ";
+  }
+
+  .mapa iframe {
+    height: 320px;
+  }
+
+  .formularz {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .cennik li {
+    grid-template-columns: 1fr;
+  }
+
+  .cennik .cena {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: .4rem;
+  }
+}
+
+/* ekrany dotykowe – bez efektów hover */
+@media (hover: none) {
+  .oferta__karta:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+/* wyłączone animacje w systemie */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
