@@ -799,6 +799,59 @@ main [id] {
   font-size: .75rem;
 }
 
+/* nazwa miejsca jako przycisk – pokazuje postój na mapie */
+.grafik__pokaz {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  transition: color var(--przejscie), text-shadow var(--przejscie);
+}
+
+.grafik__pokaz .bi {
+  color: var(--roz);
+  font-size: .9em;
+}
+
+.grafik__pokaz:hover {
+  color: var(--roz);
+  text-shadow: 0 0 12px rgba(255, 79, 154, .6);
+}
+
+.grafik tbody tr.dzisiaj .grafik__pokaz .bi {
+  color: var(--granat);
+}
+
+/* wiersz, którego miejsce widać teraz na mapie */
+.grafik tbody tr.wybrany {
+  box-shadow: inset 4px 0 0 var(--roz);
+}
+
+.grafik tbody tr.wybrany:not(.dzisiaj) {
+  background-color: rgba(255, 79, 154, .12);
+}
+
+/* po przewinięciu do mapy podpis nie chowa się pod przyklejonym nagłówkiem */
+.mapa {
+  scroll-margin-top: 90px;
+}
+
+.mapa__opis {
+  max-width: none;
+  margin: 0 0 .75rem;
+  color: var(--jasny);
+  font-weight: 600;
+}
+
+.mapa__opis::before {
+  content: "📍 ";
+}
+
 .mapa iframe {
   display: block;
   width: 100%;
