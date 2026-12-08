@@ -51,7 +51,7 @@
     <section class="baner" aria-labelledby="lok-tytul">
       <div class="container">
         <h1 id="lok-tytul">Gdzie nas znajdziesz</h1>
-        <p>Każdego dnia parkujemy w innym miejscu Krakowa. Dzisiejszy postój jest zaznaczony w grafiku.</p>
+        <p>Każdego dnia parkujemy w innym miejscu Krakowa. Mapa pokazuje dzisiejszy postój – kliknij inne miejsce w grafiku, żeby zobaczyć je na mapie.</p>
       </div>
     </section>
 
@@ -70,21 +70,21 @@
                 </tr>
               </thead>
               <tbody>
-                <tr data-dzien="1"><td>Poniedziałek</td><td data-etykieta="Miejsce">Kampus Ruczaj<small>przed Wydziałem Matematyki i Informatyki UJ</small></td><td data-etykieta="Godziny">11:00–16:00</td></tr>
-                <tr data-dzien="2"><td>Wtorek</td><td data-etykieta="Miejsce">Park Jordana<small>przy wejściu od al. 3 Maja</small></td><td data-etykieta="Godziny">12:00–18:00</td></tr>
-                <tr data-dzien="3"><td>Środa</td><td data-etykieta="Miejsce">Rynek Główny<small>od strony ul. Siennej</small></td><td data-etykieta="Godziny">11:00–19:00</td></tr>
-                <tr data-dzien="4"><td>Czwartek</td><td data-etykieta="Miejsce">Zabłocie<small>przy Fabryce Schindlera</small></td><td data-etykieta="Godziny">12:00–20:00</td></tr>
-                <tr data-dzien="5"><td>Piątek</td><td data-etykieta="Miejsce">Plac Nowy<small>na Kazimierzu, obok okrąglaka</small></td><td data-etykieta="Godziny">16:00–23:00</td></tr>
-                <tr data-dzien="6"><td>Sobota</td><td data-etykieta="Miejsce">Bulwary Wiślane<small>pod Wawelem, przy przystani</small></td><td data-etykieta="Godziny">12:00–22:00</td></tr>
+                <tr data-dzien="1"><td>Poniedziałek</td><td data-etykieta="Miejsce"><button type="button" class="grafik__pokaz" data-dzien="1" aria-pressed="false">Kampus Ruczaj<i class="bi bi-geo-alt-fill" aria-hidden="true"></i></button><small>przed Wydziałem Matematyki i Informatyki UJ</small></td><td data-etykieta="Godziny">11:00–16:00</td></tr>
+                <tr data-dzien="2"><td>Wtorek</td><td data-etykieta="Miejsce"><button type="button" class="grafik__pokaz" data-dzien="2" aria-pressed="false">Park Jordana<i class="bi bi-geo-alt-fill" aria-hidden="true"></i></button><small>przy wejściu od al. 3 Maja</small></td><td data-etykieta="Godziny">12:00–18:00</td></tr>
+                <tr data-dzien="3"><td>Środa</td><td data-etykieta="Miejsce"><button type="button" class="grafik__pokaz" data-dzien="3" aria-pressed="false">Rynek Główny<i class="bi bi-geo-alt-fill" aria-hidden="true"></i></button><small>od strony ul. Siennej</small></td><td data-etykieta="Godziny">11:00–19:00</td></tr>
+                <tr data-dzien="4"><td>Czwartek</td><td data-etykieta="Miejsce"><button type="button" class="grafik__pokaz" data-dzien="4" aria-pressed="false">Zabłocie<i class="bi bi-geo-alt-fill" aria-hidden="true"></i></button><small>przy Fabryce Schindlera</small></td><td data-etykieta="Godziny">12:00–20:00</td></tr>
+                <tr data-dzien="5"><td>Piątek</td><td data-etykieta="Miejsce"><button type="button" class="grafik__pokaz" data-dzien="5" aria-pressed="false">Plac Nowy<i class="bi bi-geo-alt-fill" aria-hidden="true"></i></button><small>na Kazimierzu, obok okrąglaka</small></td><td data-etykieta="Godziny">16:00–23:00</td></tr>
+                <tr data-dzien="6"><td>Sobota</td><td data-etykieta="Miejsce"><button type="button" class="grafik__pokaz" data-dzien="6" aria-pressed="false">Bulwary Wiślane<i class="bi bi-geo-alt-fill" aria-hidden="true"></i></button><small>pod Wawelem, przy przystani</small></td><td data-etykieta="Godziny">12:00–22:00</td></tr>
                 <tr data-dzien="0"><td>Niedziela</td><td data-etykieta="Miejsce">Zamknięte<small>odpoczywamy i robimy zakupy</small></td><td data-etykieta="Godziny">—</td></tr>
               </tbody>
             </table>
           </div>
           <div class="mapa">
-            <iframe title="Mapa Krakowa z okolicą naszych postojów"
-                    src="https://www.openstreetmap.org/export/embed.html?bbox=19.89%2C50.02%2C19.99%2C50.08&amp;layer=mapnik&amp;marker=50.0617%2C19.9373"
-                    loading="lazy"></iframe>
-            <a href="https://www.openstreetmap.org/?mlat=50.0617&amp;mlon=19.9373#map=14/50.0617/19.9373"
+            <p class="mapa__opis" id="mapa-opis" aria-live="polite">Mapa Krakowa z miejscami postojów</p>
+            <iframe id="mapa-iframe" title="Mapa Krakowa z okolicą naszych postojów"
+                    src="https://www.openstreetmap.org/export/embed.html?bbox=19.89%2C50.02%2C19.99%2C50.08&amp;layer=mapnik&amp;marker=50.0617%2C19.9373"></iframe>
+            <a id="mapa-link" href="https://www.openstreetmap.org/?mlat=50.0617&amp;mlon=19.9373#map=14/50.0617/19.9373"
                target="_blank" rel="noopener">Otwórz mapę w nowej karcie</a>
           </div>
         </div>
